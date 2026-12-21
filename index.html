@@ -253,7 +253,7 @@ dialog::backdrop{background:rgba(10,8,9,.9)}
 dialog iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 dialog.vert iframe{aspect-ratio:9/16;max-height:85vh;width:auto;margin:0 auto}
 dialog video{display:block;width:100%;max-height:88vh;background:#000;object-fit:contain}
-dialog.vert{width:auto}
+dialog.vert{width:fit-content;max-width:94vw}
 dialog.vert video{width:auto;height:88vh;max-width:94vw}
 dialog button{position:absolute;top:8px;right:8px;z-index:2;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:var(--bg);font:700 14px "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer}
 @media(max-width:900px){.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:30px}.tags li{position:relative;left:auto!important;top:auto!important;right:auto!important}}
@@ -430,15 +430,15 @@ const ennnemigo = [{file:"ep-reel1.mp4", prev:"ep-reel1-p.mp4", img:"ep-reel1.jp
 const row = (pre, list) => list.map(([n, w, h]) => [`${pre}-${n}`, w, h]);
 
 const projs = [
-  {t:"Ennnemigo Público", bg:"bg-show.jpg", pos:"center 40%", m:{es:"PLAGA Films · Show en vivo de varios artistas",en:"PLAGA Films · Live show by several artists"},
+  {t:"Ennnemigo Público", bg:"bg-show.jpg", pos:"center 30%", m:{es:"PLAGA Films · Show en vivo de varios artistas",en:"PLAGA Films · Live show by several artists"},
    d:{es:"Filmé, edité y coloreé dos reels del show. Con mis fotos de la noche diseñé una publicación para el Instagram de la marca.",en:"I shot, edited and graded two reels of the show, and designed a post for the brand's Instagram with my photos from the night."},
    tg:["Dirección","Edición","Color","Fotografía","Diseño"], vids:ennnemigo.map(v => ({v, lbl:"Reel"})),
    car:{w:1, h:1, sets:[["ep",5]]},
-   gal:{cap:{es:"Retratos de los artistas y fotografía del show",en:"Artist portraits and photos from the show"}, rows:[row("epp",[[1,1,1],[2,1,1],[3,1,1],[4,1,1]]), row("show",[[1,1,1],[2,4,5],[3,4,5],[4,1,1]]), row("show",[[5,4,5],[6,4,5],[7,1,1],[8,4,5],[9,4,5],[10,4,5]])]}},
+   gal:{cap:{es:"Retratos de los artistas y fotografía del show",en:"Artist portraits and photos from the show"}, rows:[row("epp",[[1,1,1],[2,1,1],[3,1,1],[4,1,1]]), row("show",[[10,4,5],[1,1,1],[2,4,5],[4,1,1],[11,16,9]]), row("show",[[5,4,5],[6,4,5],[13,9,16],[7,1,1],[8,4,5],[12,16,9],[9,4,5]])]}},
   {t:"Vidas Prestadas", bg:"vpf-3.jpg", pos:"45% 72%", soft:true, syn:{es:"Cuatro sujetos que viven vidas que no les pertenecen juegan un partido de tenis.",en:"Four people living lives that don't belong to them play a game of tennis."}, m:{es:"PLAGA Films · 2025 · Sesión editorial para Instagram",en:"PLAGA Films · 2025 · Editorial shoot for Instagram"},
    d:{es:"Pensé el concepto, dirigí y fotografié la sesión. Las fotografías están unidas en un diseño editorial para Instagram.",en:"I came up with the concept, directed and photographed the shoot. The photos come together in an editorial design for Instagram."},
-   tg:["Dirección","Fotografía","Diseño"], vids:[], car:{w:4, h:5, sets:[["vp",4],["vp2",4],["vp3",4],["vp4",3]]},
-   gal:{cap:{es:"Fotografía de la sesión",en:"Photos from the shoot"}, rows:[[["vpf-1",9,16],["vpf-2",9,16],["vpf-3",16,9]]]}},
+   tg:["Dirección","Fotografía","Diseño"], vids:[], car:{w:4, h:5, sets:[["vp",4],["vp2",4],["vp3",4]]},
+   gal:{cap:{es:"Fotografía de la sesión",en:"Photos from the shoot"}, rows:[[["vpf-1",9,16],["vpf-2",9,16],["vpf-4",9,16],["vpf-5",9,16],["vpf-6",9,16],["vpf-3",16,9]]]}},
   {t:"LO-FI Family", syn:{es:"Hamburguesería familiar de Mendoza en pleno crecimiento.",en:"A family-run burger place in Mendoza, growing fast."}, bgv:"bg-lofi.mp4", bg:"bg-lofi-v.jpg", pos:"center 40%", m:{es:"PLAGA Films · 2025 · Spots para redes",en:"PLAGA Films · 2025 · Social media spots"},
    d:{es:"Serie de spots publicitarios interconectados: dirección creativa, edición y color. También hice los retratos institucionales del equipo.",en:"A series of interconnected ads: creative direction, editing and color. I also shot the team's portraits."},
    tg:["Dirección","Edición","Color","Fotografía"], vids:lofi.map(v => ({v, lbl:"Spot"})),
@@ -473,7 +473,7 @@ const stripHTML = p => {
   if (p.gal) { const c0 = g(); p.gal.rows.flat().forEach(([f, w, h], k) => parts.push(`<button type="button" class="st ph${k ? '' : c0}" data-full="${f}.jpg" aria-label="${L === "en" ? "Photo" : "Foto"} ${k + 1}"><img class="gr" src="${f}.jpg" alt="" loading="lazy" width="${w * 216}" height="${h * 216}"></button>`)); }
   const cap = [];
   if (p.vids.length) cap.push(`<b>${p.vids.length}</b> ${p.vids[0].lbl === "Spot" ? "spots" : "reels"}`);
-  if (p.car) { const ns = p.car.sets.length, tot = p.car.sets.reduce((a, [, n]) => a + n, 0); cap.push(ns > 1 ? `<b>${ns}</b> ${L === "en" ? "Instagram carousels" : "carruseles de Instagram"}, <b>${tot}</b> ${L === "en" ? "slides" : "placas"}` : `${L === "en" ? "Instagram carousel" : "Carrusel de Instagram"}, <b>${tot}</b> ${L === "en" ? "slides" : "placas"}`); }
+  if (p.car) { const ns = p.car.sets.length, tot = p.car.sets.reduce((a, [, n]) => a + n, 0); cap.push(ns > 1 ? `<b>${ns}</b> ${L === "en" ? "Instagram posts" : "publicaciones de Instagram"}, <b>${tot}</b> ${L === "en" ? "slides" : "placas"}` : `${L === "en" ? "Instagram post" : "Publicación de Instagram"}, <b>${tot}</b> ${L === "en" ? "slides" : "placas"}`); }
   if (p.gal) cap.push(`${esc(tx(p.gal.cap))}, <b>${p.gal.rows.flat().length}</b> ${L === "en" ? "photos" : "fotos"}`);
   const hint = (p.car || p.gal) ? (L === "en" ? "Swipe or use the arrows · click a picture to enlarge" : "Deslizá o usá las flechas · clic en una imagen para ampliarla") : "";
   return `<div class="sw"><div class="strip" tabindex="0" role="region" aria-label="${esc(p.t)}">${parts.join('')}</div>
